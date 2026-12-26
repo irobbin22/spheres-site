@@ -21,6 +21,7 @@ html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0}
 a{color:#111}a:hover{color:#5C4B3A}
 input::placeholder,textarea::placeholder{color:#6B5A48}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -43,7 +44,12 @@ input::placeholder,textarea::placeholder{color:#6B5A48}
 </div>
 
 <div style="box-sizing: border-box; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 32px; padding: clamp(20px, 4vw, 40px)">
-<form style="display: flex; flex-direction: column; gap: 24px">
+<form data-w3f action="https://api.web3forms.com/submit" method="POST" style="display: flex; flex-direction: column; gap: 24px">
+<input type="hidden" name="access_key" value="e759d17a-9877-4f78-9cc1-11b004dc5ff4">
+<input type="hidden" name="from_name" value="Spheres feedback (website)">
+<input type="hidden" name="subject" id="f-subject" value="Spheres feedback">
+<input type="hidden" name="rating" id="f-rating" value="">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
 <legend style="padding: 0; margin: 0 0 10px; font-size: 16px; font-weight: 600">Your rating</legend>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px">
@@ -57,15 +63,20 @@ input::placeholder,textarea::placeholder{color:#6B5A48}
 </fieldset>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="f-note" style="font-size: 16px; font-weight: 600">What should I know?</label>
-<textarea id="f-note" rows="6" placeholder="What works, what is missing, where you got stuck" style="box-sizing: border-box; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px/1.5 'Outfit', sans-serif; color: #111; resize: vertical"></textarea>
+<textarea id="f-note" name="message" maxlength="5000" rows="6" placeholder="What works, what is missing, where you got stuck" style="box-sizing: border-box; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px/1.5 'Outfit', sans-serif; color: #111; resize: vertical"></textarea>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="f-email" style="font-size: 16px; font-weight: 600">Email, only if you want a reply</label>
-<input id="f-email" type="email" placeholder="you@example.com" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px 'Outfit', sans-serif; color: #111">
+<input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px 'Outfit', sans-serif; color: #111">
 </div>
 <button type="submit" style="align-self: flex-start; height: 56px; padding: 0 32px; border-radius: 28px; border: 0; background: #111; color: #fff; font: 600 18px 'Outfit', sans-serif; cursor: pointer">Send feedback</button>
-<p class="form-note" role="status" hidden style="margin: 0; padding: 14px 16px; border-radius: 14px; background: #111; color: #FDEDD4; font-size: 16px">This form is not connected yet. For now, please email <a href="mailto:hello@spheresguitar.com" style="color: #fff">hello@spheresguitar.com</a>.</p>
+<p class="form-note" role="status" hidden style="margin: 0; padding: 14px 16px; border-radius: 14px; background: #111; color: #FDEDD4; font-size: 16px"></p>
 </form>
+<div id="sent" hidden tabindex="-1" style="display: flex; flex-direction: column; gap: 12px; padding: 24px 0; outline: none">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">Thank you</h2>
+<p style="margin: 0; color: #3B2F24">Your feedback is in. It goes straight to me and shapes the next update.</p>
+<a href="./" style="align-self: flex-start; padding: 10px 0; font-weight: 600">Back to Spheres</a>
+</div>
 </div>
 </main>
 
@@ -93,14 +104,45 @@ input::placeholder,textarea::placeholder{color:#6B5A48}
         s.querySelector('svg').setAttribute('fill', on ? '#F2A65A' : 'none');
       });
       text.textContent = words[n];
+      document.getElementById('f-rating').value = n + ' of 5';
+      document.getElementById('f-subject').value = 'Spheres feedback: ' + n + (n === 1 ? ' star' : ' stars');
     });
   });
 })();
+window.beforeSend = function (form, say) {
+  if (!document.getElementById('f-rating').value) { say('Please tap a star to give your rating first.'); return false; }
+};
 </script>
 <script>
-document.querySelectorAll('form').forEach(function (f) {
-  f.addEventListener('submit', function (e) { e.preventDefault(); f.querySelector('.form-note').hidden = false; });
-});
+(function () {
+  var form = document.querySelector('form[data-w3f]');
+  var note = form.querySelector('.form-note');
+  var button = form.querySelector('button[type="submit"]');
+  var label = button.textContent;
+  function say(text) { note.textContent = text; note.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (window.beforeSend && window.beforeSend(form, say) === false) return;
+    var data = Object.fromEntries(new FormData(form));
+    Object.keys(data).forEach(function (k) { if (data[k] === '') delete data[k]; });
+    button.disabled = true; button.textContent = 'Sending…'; note.hidden = true;
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
+      .then(function (ok) {
+        if (!ok) throw new Error('failed');
+        form.hidden = true;
+        document.getElementById('sent').hidden = false;
+        document.getElementById('sent').focus();
+      })
+      .catch(function () {
+        button.disabled = false; button.textContent = label;
+        say('That did not go through. Please try again, or email hello@spheresguitar.com.');
+      });
+  });
+})();
 </script>
 </body>
 </html>
