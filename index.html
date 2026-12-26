@@ -27,7 +27,13 @@ input::placeholder{color:#6B5A48}
 .ls-wave > *:nth-child(3n){animation-delay:-.35s}
 .ls-wave > *:nth-child(3n+1){animation-delay:-.7s}
 .ls-wave > *:nth-child(4n){animation-duration:.75s}
-@media (prefers-reduced-motion:reduce){.ls-wave > *{animation:none}}
+@keyframes jameq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.jam-eq > *{animation:jameq .62s ease-in-out infinite alternate;transform-origin:center}
+.jam-eq > *:nth-child(2){animation-duration:.48s;animation-delay:-.2s}
+.jam-eq > *:nth-child(3){animation-duration:.74s;animation-delay:-.45s}
+.jam-eq > *:nth-child(4){animation-duration:.54s;animation-delay:-.1s}
+.jam-eq > *:nth-child(5){animation-duration:.68s;animation-delay:-.3s}
+@media (prefers-reduced-motion:reduce){.ls-wave > *,.jam-eq > *{animation:none}}
 .jam-wave span{flex:1 1 0;border-radius:4px;background:#F2B872}
 .shot img{filter:drop-shadow(0 3px 4px rgba(60,34,10,.16)) drop-shadow(0 18px 22px rgba(60,34,10,.26))}
 .shot img[height="1424"]{clip-path:inset(-60px -60px 0 -60px)}
@@ -126,7 +132,7 @@ input::placeholder{color:#6B5A48}
 <div class="jam-stage" style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 960 / 600; overflow: hidden">
 <div class="jam-wave" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; opacity: 0.22"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 100%"></span><span style="height: 35%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 30%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 100%"></span><span style="height: 55%"></span><span style="height: 25%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 70%"></span><span style="height: 35%"></span><span style="height: 60%"></span></div>
 <img loading="lazy" decoding="async" class="jam-list" src="img/phone-jams-list.webp" alt="The Your jams screen listing three backing tracks: Slow major blues, Happy jam in E and Expressive chords" width="743" height="1253" style="position: absolute; left: 8%; top: 4%; width: 36%; height: auto; display: block">
-<img loading="lazy" decoding="async" class="jam-play" src="img/phone-jam.webp?v=2" alt="A jam on A7 with the next chord, D, and the notes that fit on the fretboard, the chord's 3rd and 5th ringed in orange" width="1264" height="692" style="position: absolute; left: 34%; bottom: 13%; width: 64%; height: auto; display: block; filter: drop-shadow(-3px 5px 8px rgba(20, 12, 4, 0.28)) drop-shadow(-10px 18px 28px rgba(20, 12, 4, 0.30)) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55))">
+<div class="jam-play" style="position: absolute; left: 34%; bottom: 13%; width: 64%; filter: drop-shadow(-3px 5px 8px rgba(20, 12, 4, 0.28)) drop-shadow(-10px 18px 28px rgba(20, 12, 4, 0.30)) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55))"><img loading="lazy" decoding="async" src="img/phone-jam.webp?v=2" alt="A jam on A7 with the next chord, D, and the notes that fit on the fretboard, the chord's 3rd and 5th ringed in orange" width="1264" height="692" style="display: block; width: 100%; height: auto"><span class="jam-eq" aria-hidden="true" style="position: absolute; left: 70.93%; top: 13.83%; width: 6.5%; aspect-ratio: 79.3 / 55.6; transform: translate(-50%, -50%) rotate(-4.1deg); background: #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6%"><span style="width: 7%; height: 30%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 56%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 40%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 64%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 34%; border-radius: 99px; background: #FFFFFF"></span></span></div>
 
 
 
