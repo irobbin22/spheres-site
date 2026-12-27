@@ -14,9 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="Outfit.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Outfit;src:url(Outfit.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(Fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+h1,h2,h3{font-family:'Fraunces',Georgia,'Times New Roman',serif}
+h1{letter-spacing:-1px !important}
+h2{letter-spacing:-0.5px !important}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0}
 a{color:#111}a:hover{color:#5C4B3A}
@@ -25,7 +30,7 @@ input::placeholder,textarea::placeholder{color:#6B5A48}
 </style>
 </head>
 <body>
-<div style="font-family: 'Outfit', system-ui, sans-serif; color: #111; background: #FDEDD4; font-size: 18px; line-height: 1.5; min-height: 900px; display: flex; flex-direction: column">
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111; background: #FDEDD4; font-size: 18px; line-height: 1.5; min-height: 900px; display: flex; flex-direction: column">
 
 <header style="width: 100%; box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
 <a href="./" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 24px; font-weight: 700; letter-spacing: -0.3px">
@@ -51,17 +56,17 @@ input::placeholder,textarea::placeholder{color:#6B5A48}
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="c-email" style="font-size: 16px; font-weight: 600">Your email, so I can reply</label>
-<input id="c-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px 'Outfit', sans-serif; color: #111">
+<input id="c-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px 'Inter', sans-serif; color: #111">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="c-subject" style="font-size: 16px; font-weight: 600">Subject</label>
-<input id="c-subject" name="subject" type="text" maxlength="150" required placeholder="What is it about?" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px 'Outfit', sans-serif; color: #111">
+<input id="c-subject" name="subject" type="text" maxlength="150" required placeholder="What is it about?" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px 'Inter', sans-serif; color: #111">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="c-message" style="font-size: 16px; font-weight: 600">Message</label>
-<textarea id="c-message" name="message" required maxlength="5000" rows="6" placeholder="Tell me what is on your mind" style="box-sizing: border-box; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px/1.5 'Outfit', sans-serif; color: #111; resize: vertical"></textarea>
+<textarea id="c-message" name="message" required maxlength="5000" rows="6" placeholder="Tell me what is on your mind" style="box-sizing: border-box; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #111; background: #fff; font: 400 18px/1.5 'Inter', sans-serif; color: #111; resize: vertical"></textarea>
 </div>
-<button type="submit" style="align-self: flex-start; height: 56px; padding: 0 32px; border-radius: 28px; border: 0; background: #111; color: #fff; font: 600 18px 'Outfit', sans-serif; cursor: pointer">Send message</button>
+<button type="submit" style="align-self: flex-start; height: 56px; padding: 0 32px; border-radius: 28px; border: 0; background: #111; color: #fff; font: 600 18px 'Inter', sans-serif; cursor: pointer">Send message</button>
 <p class="form-note" role="status" hidden style="margin: 0; padding: 14px 16px; border-radius: 14px; background: #111; color: #FDEDD4; font-size: 16px"></p>
 </form>
 <div id="sent" hidden tabindex="-1" style="display: flex; flex-direction: column; gap: 12px; padding: 24px 0; outline: none">
