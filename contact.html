@@ -26,6 +26,11 @@ html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0}
 a{color:#111}a:hover{color:#5C4B3A}
 input::placeholder,textarea::placeholder{color:#6B5A48}
+.jam-wave span{flex:1 1 0;border-radius:4px;background:linear-gradient(90deg,#FFD9A0 0%,#F2B872 38%,#A9692F 100%);opacity:.30}
+.jam-wave span:nth-child(3n+1){background:linear-gradient(90deg,#FFB79A 0%,#E8705F 38%,#8F3438 100%);opacity:.24}
+.jam-wave span:nth-child(4n+2){background:linear-gradient(90deg,#FFE7AE 0%,#FABA45 38%,#B0741C 100%);opacity:.44}
+.jam-wave span:nth-child(5n+3){background:linear-gradient(90deg,#DE93A8 0%,#A8385C 38%,#561B36 100%);opacity:.34}
+@media (max-width:640px){.jam-wave{width:100% !important;opacity:.45;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 70%) !important;mask-image:linear-gradient(90deg,transparent 0%,#000 70%) !important}}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #F2A65A;outline-offset:2px}
 [hidden]{display:none !important}
 </style>
@@ -43,10 +48,11 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 </header>
 
 <main style="flex: 1 1 auto; width: 100%; box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 40px">
-<div style="box-sizing: border-box; padding: clamp(24px, 5vw, 44px); border-radius: 32px; border: 1px solid #EBD3AE; box-shadow: 0 14px 28px -10px rgba(94, 58, 20, 0.22); background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A2A22">Contact</p>
-<h1 style="margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.04; font-weight: 500; letter-spacing: -1.5px">Hello <b style="font-weight: 800">Spheres</b></h1>
-<p style="margin: 0; max-width: 560px; font-size: 20px; color: #24180F">A question, a bug, a lesson you wish existed? Write a few lines and it lands in my inbox.</p>
+<div style="position: relative; overflow: hidden; box-sizing: border-box; padding: clamp(28px, 5vw, 52px); border-radius: 32px; background: #111; color: #FDEDD4; display: flex; flex-direction: column; gap: 14px">
+<div class="jam-wave" aria-hidden="true" style="position: absolute; top: 10%; bottom: 10%; right: 0; width: 58%; display: flex; align-items: center; gap: 6px; padding-right: 28px; box-sizing: border-box; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%)"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 85%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 90%"></span><span style="height: 45%"></span><span style="height: 30%"></span><span style="height: 60%"></span><span style="height: 80%"></span><span style="height: 50%"></span><span style="height: 95%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 55%"></span><span style="height: 40%"></span><span style="height: 85%"></span></div>
+<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; position: relative; text-transform: uppercase; color: #F2B872">Contact</p>
+<h1 style="position: relative; margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.04; font-weight: 500; letter-spacing: -1.5px">Hello <b style="font-weight: 800">Spheres</b></h1>
+<p style="margin: 0; position: relative; max-width: 520px; font-size: 20px; color: #E2D2B8">A question, a bug, a lesson you wish existed? Write a few lines and it lands in my inbox.</p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
