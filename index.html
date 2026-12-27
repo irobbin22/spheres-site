@@ -39,7 +39,10 @@ input::placeholder{color:#6B5A48}
 .jam-eq > *:nth-child(4){animation-duration:.54s;animation-delay:-.1s}
 .jam-eq > *:nth-child(5){animation-duration:.68s;animation-delay:-.3s}
 @media (prefers-reduced-motion:reduce){.ls-wave > *,.jam-eq > *{animation:none}}
-.jam-wave span{flex:1 1 0;border-radius:4px;background:#F2B872}
+.jam-wave span{flex:1 1 0;border-radius:4px;background:linear-gradient(90deg,#FFD9A0 0%,#F2B872 38%,#A9692F 100%);opacity:.30}
+.jam-wave span:nth-child(3n+1){background:linear-gradient(90deg,#FFB79A 0%,#E8705F 38%,#8F3438 100%);opacity:.24}
+.jam-wave span:nth-child(4n+2){background:linear-gradient(90deg,#FFE7AE 0%,#FABA45 38%,#B0741C 100%);opacity:.44}
+.jam-wave span:nth-child(5n+3){background:linear-gradient(90deg,#DE93A8 0%,#A8385C 38%,#561B36 100%);opacity:.34}
 .shot img{filter:drop-shadow(0 3px 4px rgba(60,34,10,.16)) drop-shadow(0 18px 22px rgba(60,34,10,.26))}
 .shot img[height="1424"]{clip-path:inset(-60px -60px 0 -60px);margin-top:calc(-2.1 * clamp(22px, 2.4vw, 28px) - 6px);margin-bottom:-16px}
 .shot h3{position:relative;z-index:1}
@@ -146,7 +149,6 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 <section id="jams" style="margin-top: 80px; background: #111; color: #FDEDD4">
 <div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 40px">
 <div style="max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F2B872">Jam along</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Jam to backing tracks <b style="font-weight: 800">using what you learn</b></h2>
 
 
@@ -155,7 +157,7 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 
 </div>
 <div class="jam-stage" style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 960 / 600; overflow: hidden">
-<div class="jam-wave" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; opacity: 0.22"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 100%"></span><span style="height: 35%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 30%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 100%"></span><span style="height: 55%"></span><span style="height: 25%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 70%"></span><span style="height: 35%"></span><span style="height: 60%"></span></div>
+<div class="jam-wave" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 6px"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 100%"></span><span style="height: 35%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 30%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 100%"></span><span style="height: 55%"></span><span style="height: 25%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 70%"></span><span style="height: 35%"></span><span style="height: 60%"></span></div>
 <img loading="lazy" decoding="async" class="jam-list" src="img/phone-jams-list.webp" alt="The Your jams screen listing three backing tracks: Slow major blues, Happy jam in E and Expressive chords" width="743" height="1253" style="position: absolute; left: 8%; top: 4%; width: 36%; height: auto; display: block">
 <div class="jam-play" style="position: absolute; left: 34%; bottom: 13%; width: 64%; filter: drop-shadow(-3px 5px 8px rgba(20, 12, 4, 0.28)) drop-shadow(-10px 18px 28px rgba(20, 12, 4, 0.30)) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55))"><img loading="lazy" decoding="async" src="img/phone-jam.webp?v=2" alt="A jam on A7 with the next chord, D, and the notes that fit on the fretboard, the chord's 3rd and 5th ringed in orange" width="1264" height="692" style="display: block; width: 100%; height: auto"><span class="jam-eq" aria-hidden="true" style="position: absolute; left: 70.93%; top: 13.83%; width: 6.5%; aspect-ratio: 79.3 / 55.6; transform: translate(-50%, -50%) rotate(-4.1deg); background: #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6%"><span style="width: 7%; height: 30%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 56%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 40%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 64%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 34%; border-radius: 99px; background: #FFFFFF"></span></span></div>
 
@@ -167,7 +169,6 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 
 <section id="how" style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">How it works</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Learn it, then <b style="font-weight: 800">play it</b></h2>
 </div>
 
@@ -194,7 +195,6 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 
 <section style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">The paths</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">All paths <b style="font-weight: 800">included</b></h2>
 </div>
 <div class="paths" style="display: flex; flex-wrap: wrap; gap: 24px">
