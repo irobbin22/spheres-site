@@ -38,7 +38,22 @@ input::placeholder{color:#6B5A48}
 .shot img{filter:drop-shadow(0 3px 4px rgba(60,34,10,.16)) drop-shadow(0 18px 22px rgba(60,34,10,.26))}
 .shot img[height="1424"]{clip-path:inset(-60px -60px 0 -60px)}
 @media (max-width:640px){
-#maker{padding-top:72px !important}
+header{padding:12px 20px !important;flex-wrap:nowrap !important}
+header > a{font-size:21px !important;gap:10px !important}
+header > a img{width:36px;height:36px;border-radius:9px !important}
+header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !important;white-space:nowrap}
+#top{padding-top:8px !important;gap:14px !important}
+#top > p:first-child{font-size:13px !important}
+#top > h1 + p{font-size:17px !important;line-height:1.4 !important}
+#top > div{margin-top:2px !important;gap:8px !important}
+#top > div > span{height:52px !important;font-size:17px !important}
+#top > div > p{font-size:14px !important}
+#top + div{padding-top:20px !important}
+#top + div + section,#maker,#how,#how + section,#faq,#download{padding-top:56px !important}
+#jams{margin-top:56px !important}
+#jams > div{padding-top:56px !important;gap:32px !important}
+#how,#how + section{gap:28px !important}
+#download{padding-bottom:56px !important}
 .mk-card{padding:20px 20px 28px !important;border-radius:24px !important}
 .mk-top{display:block !important}
 .mk-photo{float:left;width:96px !important;height:120px !important;margin:0 18px 0 0;border-radius:14px !important;box-shadow:0 0 0 3px #FFFFFF,0 1px 3px rgba(94,58,20,.10),0 8px 16px -4px rgba(94,58,20,.28) !important}
@@ -85,13 +100,13 @@ input::placeholder{color:#6B5A48}
 </div>
 </section>
 
-<div style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 0">
 <div style="position: relative; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; border-radius: clamp(16px, 3vw, 32px); background: #F6B88A">
 <img src="img/hero.jpg" alt="Learn the fundamentals of guitar soloing: a smiling guitarist playing a hollow-body electric guitar on a Chesterfield sofa, beside an iPhone showing the Your jams screen" style="position: absolute; left: 50%; top: 50%; width: 175%; height: auto; max-width: none; transform: translate(-50%, -50%); display: block">
 </div>
 </div>
 
-<section style="max-width: 1120px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start">
+<section style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start">
 <h2 style="flex: 1 1 340px; margin: 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; font-weight: 500; letter-spacing: -1px">You know some chords and a scale shape. <b style="font-weight: 800">Now what?</b></h2>
 <div style="flex: 1.3 1 400px; display: flex; flex-direction: column; gap: 18px; font-size: 20px; line-height: 1.5; color: #3B2F24">
 <p style="margin: 0">Most players get stuck in one pentatonic box, running the same licks over every song. The way out is knowing where you are on the neck and which notes fit the chord underneath you.</p>
@@ -99,7 +114,7 @@ input::placeholder{color:#6B5A48}
 </div>
 </section>
 
-<section id="maker" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0; display: flex; flex-wrap: wrap; gap: 24px">
+<section id="maker" style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-wrap: wrap; gap: 24px">
 <div class="mk-card" style="flex: 1 1 320px; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 32px; padding: 44px; display: flex; flex-direction: column; gap: 18px">
 <div class="mk-top" style="display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start">
 <img loading="lazy" decoding="async" class="mk-photo" src="img/maker.jpg" alt="Ian smiling as he plays a natural-finish electric guitar in a restaurant" width="900" height="1200" style="flex: none; display: block; width: 220px; height: 275px; object-fit: cover; object-position: 50% 30%; border-radius: 24px; box-shadow: 0 0 0 4px #FFFFFF, 0 2px 4px rgba(94, 58, 20, 0.10), 0 14px 28px -6px rgba(94, 58, 20, 0.28), 0 30px 48px -18px rgba(94, 58, 20, 0.22)">
@@ -118,8 +133,8 @@ input::placeholder{color:#6B5A48}
 </div>
 </section>
 
-<section id="jams" style="margin-top: 112px; background: #111; color: #FDEDD4">
-<div style="max-width: 1120px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 48px">
+<section id="jams" style="margin-top: 80px; background: #111; color: #FDEDD4">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 40px">
 <div style="max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F2B872">Jam along</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Jam to backing tracks <b style="font-weight: 800">using what you learn</b></h2>
@@ -140,7 +155,7 @@ input::placeholder{color:#6B5A48}
 </div>
 </section>
 
-<section id="how" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<section id="how" style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">How it works</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Learn it, then <b style="font-weight: 800">play it</b></h2>
@@ -188,7 +203,7 @@ input::placeholder{color:#6B5A48}
 </div>
 </section>
 
-<section style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<section style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">The paths</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">All paths <b style="font-weight: 800">included</b></h2>
@@ -230,7 +245,7 @@ input::placeholder{color:#6B5A48}
 
 
 
-<section id="faq" style="max-width: 800px; margin: 0 auto; padding: 112px 24px 0; display: flex; flex-direction: column; gap: 28px">
+<section id="faq" style="max-width: 800px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 28px">
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Questions</h2>
 <div style="display: flex; flex-direction: column; border-top: 1.5px solid #111">
 <details open="" style="border-bottom: 1.5px solid #111; padding: 20px 0">
@@ -252,7 +267,7 @@ input::placeholder{color:#6B5A48}
 </div>
 </section>
 
-<section id="download" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<section id="download" style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
 <img src="apple-touch-icon.png" alt="Spheres app icon" width="96" height="96" style="border-radius: 22px; display: block">
 <h2 style="margin: 0; font-size: clamp(38px, 5.4vw, 64px); line-height: 1.04; font-weight: 500; letter-spacing: -1.5px">Solo with <b style="font-weight: 800">confidence</b></h2>
 <span data-appstore aria-disabled="true" style="display: inline-flex; align-items: center; height: 60px; padding: 0 34px; border-radius: 30px; background: #111; color: #fff; font-size: 19px; font-weight: 600; cursor: default">Coming to the App Store</span>
