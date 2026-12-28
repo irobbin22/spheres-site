@@ -23,10 +23,10 @@
 <style>
 @font-face{font-family:Inter;src:url(Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Fraunces;src:url(Fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
 h1,h2,h3{font-family:'Fraunces',Georgia,'Times New Roman',serif}
 h1{letter-spacing:-1px !important}
 h2{letter-spacing:-0.5px !important}
-html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0}
 a{color:#111}a:hover{color:#5C4B3A}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
@@ -43,10 +43,9 @@ input::placeholder{color:#6B5A48}
 .jam-eq > *:nth-child(4){animation-duration:.54s;animation-delay:-.1s}
 .jam-eq > *:nth-child(5){animation-duration:.68s;animation-delay:-.3s}
 @media (prefers-reduced-motion:reduce){.ls-wave > *,.jam-eq > *{animation:none}}
-.jam-wave span{flex:1 1 0;border-radius:4px;background:linear-gradient(90deg,#FFD9A0 0%,#F2B872 38%,#A9692F 100%);opacity:.30}
-.jam-wave span:nth-child(3n+1){background:linear-gradient(90deg,#FFB79A 0%,#E8705F 38%,#8F3438 100%);opacity:.24}
-.jam-wave span:nth-child(4n+2){background:linear-gradient(90deg,#FFE7AE 0%,#FABA45 38%,#B0741C 100%);opacity:.44}
-.jam-wave span:nth-child(5n+3){background:linear-gradient(90deg,#DE93A8 0%,#A8385C 38%,#561B36 100%);opacity:.34}
+.jam-wave span{flex:1 1 0;border-radius:4px;background:#FDEDD4;opacity:.05}
+.jam-wave span:nth-child(3n+1){opacity:.03}
+.jam-wave span:nth-child(4n+2){opacity:.08}
 .shot img{filter:drop-shadow(0 3px 4px rgba(60,34,10,.16)) drop-shadow(0 18px 22px rgba(60,34,10,.26))}
 .shot h3{position:relative;z-index:1}
 .shot div:has(> h3 + img){display:flex;flex-direction:column;justify-content:space-between}
@@ -65,10 +64,9 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 #top + div{padding-top:20px !important}
 #top + div + section,#maker,#how,#how + section,#faq,#download{padding-top:56px !important}
 #jams{margin-top:56px !important}
-#jams > div{padding-top:40px !important;gap:18px !important}
+#jams > div{padding-top:40px !important;padding-bottom:40px !important;gap:22px !important}
 #jams > div > div:first-child{gap:10px !important}
-#jams h2{font-size:28px !important}
-#jams > div > div:first-child > p:last-child{font-size:16px !important;line-height:1.45 !important}
+#jams h2{font-size:26px !important}
 #how,#how + section{gap:28px !important}
 #download{padding-bottom:56px !important}
 .mk-card{padding:20px 20px 24px !important;border-radius:24px !important}
@@ -79,10 +77,9 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 .mk-text p + p{margin-top:14px !important}
 .mk-end{clear:both;margin-top:14px}
 .mk-mark{width:38px;height:30px}
-.jam-stage{aspect-ratio:4 / 3 !important}
-.jam-list{left:2% !important;top:0 !important;width:38% !important}
-.jam-play{left:24% !important;width:76% !important;bottom:5% !important}
-
+.jam-stage{align-items:flex-start !important;gap:6% !important;padding-bottom:20% !important}
+.jam-shot{flex:0 0 40% !important;width:40% !important}
+.jam-play{position:absolute !important;left:9%;bottom:0;width:82%;z-index:2}
 }
 @media (max-width:640px){
 .paths{flex-wrap:nowrap !important;gap:16px !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -24px;padding:0 24px 12px}
@@ -133,22 +130,15 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 </section>
 
 <section id="jams" style="margin-top: 80px; background: #111; color: #FDEDD4">
-<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 40px">
-<div style="max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Jam to backing tracks <b style="font-weight: 800">using what you learn</b></h2>
-
-
-
-<p style="margin: 0; font-size: 20px; color: #E2D2B8">Scales, arpeggios and triads change with the chords, and the fretboard lights up the notes that fit.</p>
-
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 72px; display: flex; flex-direction: column; align-items: center; gap: 48px">
+<div style="max-width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Jam to recorded backing tracks <b style="font-weight: 800">with suggested notes and immediate feedback</b></h2>
 </div>
-<div class="jam-stage" style="position: relative; width: 100%; max-width: 960px; aspect-ratio: 960 / 600; overflow: hidden">
-<div class="jam-wave" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 6px"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 100%"></span><span style="height: 35%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 30%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 100%"></span><span style="height: 55%"></span><span style="height: 25%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 70%"></span><span style="height: 35%"></span><span style="height: 60%"></span></div>
-<img loading="lazy" decoding="async" class="jam-list" src="img/phone-jams-list.webp" alt="The Your jams screen listing three backing tracks: Slow major blues, Happy jam in E and Expressive chords" width="743" height="1253" style="position: absolute; left: 8%; top: 4%; width: 36%; height: auto; display: block">
-<div class="jam-play" style="position: absolute; left: 34%; bottom: 13%; width: 64%; filter: drop-shadow(-3px 5px 8px rgba(20, 12, 4, 0.28)) drop-shadow(-10px 18px 28px rgba(20, 12, 4, 0.30)) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55))"><img loading="lazy" decoding="async" src="img/phone-jam.webp?v=2" alt="A jam on A7 with the next chord, D, and the notes that fit on the fretboard, the chord's 3rd and 5th ringed in orange" width="1264" height="692" style="display: block; width: 100%; height: auto"><span class="jam-eq" aria-hidden="true" style="position: absolute; left: 70.93%; top: 13.83%; width: 6.5%; aspect-ratio: 79.3 / 55.6; transform: translate(-50%, -50%) rotate(-4.1deg); background: #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6%"><span style="width: 7%; height: 30%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 56%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 40%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 64%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 34%; border-radius: 99px; background: #FFFFFF"></span></span></div>
-
-
-
+<div class="jam-stage" style="position: relative; width: 100%; display: flex; align-items: center; justify-content: center; gap: 3.5%">
+<div class="jam-wave" aria-hidden="true" style="position: absolute; inset: 6% 0; display: flex; align-items: center; gap: 6px"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 100%"></span><span style="height: 35%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 30%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 100%"></span><span style="height: 55%"></span><span style="height: 25%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 70%"></span><span style="height: 35%"></span><span style="height: 60%"></span></div>
+<div class="jam-play" style="position: relative; flex: 0 0 47%; min-width: 0; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))"><img loading="lazy" decoding="async" src="img/v2-jam.webp" alt="A jam in progress: the chord A7, the notes that fit lit on the fretboard with the 3rd and 5th ringed, and a Listening indicator" width="1280" height="673" style="display: block; width: 100%; height: auto"><span class="jam-eq" aria-hidden="true" style="position: absolute; left: 81.37%; top: 12.07%; width: 6.5%; aspect-ratio: 79.6 / 56.3; transform: translate(-50%, -50%) rotate(-3.6deg); background: #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6%"><span style="width: 7%; height: 30%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 56%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 40%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 64%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 34%; border-radius: 99px; background: #FFFFFF"></span></span></div>
+<img class="jam-shot" loading="lazy" decoding="async" src="img/v2-report.webp" alt="A jam report with a jam score of 85 percent and scores for playing on the beat, chord changes and staying in the scale" width="640" height="1310" style="position: relative; flex: 0 0 21%; width: 21%; min-width: 0; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))">
+<img class="jam-shot" loading="lazy" decoding="async" src="img/v2-progress.webp" alt="The Progress screen with jams played, minutes jamming, a score trend for each jam and a best score for each exercise" width="640" height="1310" style="position: relative; flex: 0 0 21%; width: 21%; min-width: 0; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))">
 </div>
 </div>
 </section>
@@ -160,20 +150,20 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 
 <div class="shots" style="display: flex; gap: 20px; align-items: stretch">
 <div class="shot" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 24px; overflow: hidden">
-<div style="flex: 1 1 auto; display: flex; flex-direction: column">
-<div style="position: relative; flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 0 0"><h3 style="margin: 0 16px 16px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">Bitesized podcast lessons</h3><img loading="lazy" decoding="async" src="img/phone-lesson-full.webp" alt="A lesson page on Albert King's blues box with a fretboard diagram, and an Audio Overview playing at the bottom" width="640" height="1196" style="display: block; width: 80%; height: auto; margin: 0 auto 22px">
-</div>
-</div>
-</div>
-<div class="shot" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 24px; overflow: hidden">
-<div style="flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 0 0"><h3 style="margin: 0 16px 16px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">Clear learning paths</h3><img loading="lazy" decoding="async" src="img/phone-path-full.webp" alt="Your Path screen showing the Open up the neck path and its chapters" width="640" height="1172" style="display: block; width: 80%; height: auto; margin: 0 auto 22px"></div>
+<div style="flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 0 0"><h3 style="margin: 0 16px 16px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">Clear learning paths</h3><img loading="lazy" decoding="async" src="img/v2-path.webp" alt="The Path screen showing the Open up the neck path and its chapters, with the Path and Progress tabs" width="640" height="1172" style="display: block; width: 80%; height: auto; margin: 0 auto 22px"></div>
 
 </div>
 <div class="shot" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 24px; overflow: hidden">
-<div style="flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 16px 28px; display: flex; flex-direction: column"><h3 style="margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">In-app exercises</h3><div style="flex: 1 1 auto; padding-top: 16px; display: flex; flex-direction: column; justify-content: center; gap: 22px"><img loading="lazy" decoding="async" src="img/phone-exercise.webp" alt="An exercise asking for the root, 3rd and 5th of D on the fretboard" width="1183" height="634" style="display: block; width: 100%; height: auto"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 8px; padding: 4px 0"><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(-4deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Name the note</span><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(3deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Find the 3rd</span><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(-2.5deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Guess the triad</span><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Land on a chord tone</span></div></div></div>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column">
+<div style="position: relative; flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 0 0"><h3 style="margin: 0 16px 16px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">Bitesized podcast lessons</h3><img loading="lazy" decoding="async" src="img/v2-lesson.webp" alt="A lesson page on blues lead boxes with its Audio Overview playing" width="640" height="1196" style="display: block; width: 80%; height: auto; margin: 0 auto 22px">
+</div>
+</div>
 </div>
 <div class="shot" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 24px; overflow: hidden">
-<div style="flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 0 0"><h3 style="margin: 0 16px 16px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">Guitar charts</h3><img loading="lazy" decoding="async" src="img/phone-scales-full.webp" alt="Scales chart showing the A minor pentatonic across the neck" width="640" height="1196" style="display: block; width: 80%; height: auto; margin: 0 auto 22px"></div>
+<div style="flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 16px 28px; display: flex; flex-direction: column"><h3 style="margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">In-app exercises</h3><div style="flex: 1 1 auto; padding-top: 16px; display: flex; flex-direction: column; justify-content: center; gap: 22px"><img loading="lazy" decoding="async" src="img/v2-exercise.webp" alt="An exercise asking which minor pentatonic box is lit on the fretboard" width="1183" height="609" style="display: block; width: 100%; height: auto"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 8px; padding: 4px 0"><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(-4deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Name the note</span><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(3deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Find the 3rd</span><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(-2.5deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Guess the triad</span><span style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #EBD3AE; font-size: 16px; font-weight: 600; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(40, 20, 60, 0.14)">Land on a chord tone</span></div></div></div>
+</div>
+<div class="shot" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 24px; overflow: hidden">
+<div style="flex: 1 1 auto; background: linear-gradient(rgba(253, 237, 212, 0.3), rgba(253, 237, 212, 0.3)), url('img/card-bg.jpg') center / cover no-repeat, #E9655B; padding: 20px 0 0"><h3 style="margin: 0 16px 16px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; min-height: 3.45em; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 2px rgba(60, 34, 10, 0.35)">Guitar charts</h3><img loading="lazy" decoding="async" src="img/v2-scales.webp" alt="Scales chart showing the A minor pentatonic across the neck" width="640" height="1196" style="display: block; width: 80%; height: auto; margin: 0 auto 22px"></div>
 
 </div>
 </div>
@@ -186,8 +176,9 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 <div class="paths" style="display: flex; flex-wrap: wrap; gap: 24px">
 <div class="path" style="flex: 1 1 380px; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">Path 1 · start here</span>
+<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">Path 1 · early intermediate</span>
 <h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700">Open up the neck</h3>
+<p style="margin: 6px 0 0; font-size: 17px; color: #3B2F24"><b>Before you start:</b> you can play some chords and have some solo experience, for example from learning the solos of a few of your heroes.</p>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
 <li style="display: flex; gap: 14px"><b style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; font-size: 15px">1</b><span><b>Know your roots.</b> Find the landmark notes that anchor every box.</span></li>
@@ -198,8 +189,9 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 </div>
 <div class="path" style="flex: 1 1 380px; background: #FFF8EC; border: 1px solid #EBD3AE; border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">Path 2 · when you're ready</span>
+<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">Path 2 · late intermediate</span>
 <h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700">Color your solos</h3>
+<p style="margin: 6px 0 0; font-size: 17px; color: #3B2F24"><b>Before you start:</b> you know all five pentatonic positions, can mix major and minor, and can find chord tones.</p>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
 <li style="display: flex; gap: 14px"><b style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; font-size: 15px">1</b><span><b>Learn the major scale.</b> Add two notes to the major pentatonic and map the neck.</span></li>
