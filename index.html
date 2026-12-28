@@ -77,9 +77,10 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 .mk-text p + p{margin-top:14px !important}
 .mk-end{clear:both;margin-top:14px}
 .mk-mark{width:38px;height:30px}
-.jam-stage{align-items:flex-start !important;gap:6% !important;padding-bottom:20% !important}
-.jam-shot{flex:0 0 40% !important;width:40% !important}
-.jam-play{position:absolute !important;left:9%;bottom:0;width:82%;z-index:2}
+.jam-stage{align-items:flex-start !important;gap:5% !important;padding-bottom:24% !important}
+.jam-shot{flex:0 0 38% !important;width:38% !important}
+.jam-card{flex:0 0 46% !important;margin-left:0 !important;margin-top:3%;transform:rotate(-2.5deg) !important}
+.jam-play{position:absolute !important;left:14%;bottom:0;width:80%;z-index:4 !important}
 }
 @media (max-width:640px){
 .paths{flex-wrap:nowrap !important;gap:16px !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -24px;padding:0 24px 12px}
@@ -134,10 +135,10 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 <div style="max-width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -1px">Jam to recorded backing tracks <b style="font-weight: 800">with suggested notes and immediate feedback</b></h2>
 </div>
-<div class="jam-stage" style="position: relative; width: 100%; display: flex; align-items: center; justify-content: center; gap: 3.5%">
+<div class="jam-stage" style="position: relative; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4%">
 <div class="jam-wave" aria-hidden="true" style="position: absolute; inset: 6% 0; display: flex; align-items: center; gap: 6px"><span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 60%"></span><span style="height: 35%"></span><span style="height: 70%"></span><span style="height: 100%"></span><span style="height: 50%"></span><span style="height: 25%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 100%"></span><span style="height: 35%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 45%"></span><span style="height: 95%"></span><span style="height: 30%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 90%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 100%"></span><span style="height: 55%"></span><span style="height: 25%"></span><span style="height: 80%"></span><span style="height: 45%"></span><span style="height: 70%"></span><span style="height: 35%"></span><span style="height: 60%"></span></div>
 <div class="jam-play" style="position: relative; flex: 0 0 47%; min-width: 0; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))"><img loading="lazy" decoding="async" src="img/v2-jam.webp" alt="A jam in progress: the chord A7, the notes that fit lit on the fretboard with the 3rd and 5th ringed, and a Listening indicator" width="1280" height="673" style="display: block; width: 100%; height: auto"><span class="jam-eq" aria-hidden="true" style="position: absolute; left: 81.37%; top: 12.07%; width: 6.5%; aspect-ratio: 79.6 / 56.3; transform: translate(-50%, -50%) rotate(-3.6deg); background: #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6%"><span style="width: 7%; height: 30%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 56%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 40%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 64%; border-radius: 99px; background: #FFFFFF"></span><span style="width: 7%; height: 34%; border-radius: 99px; background: #FFFFFF"></span></span></div>
-<img class="jam-shot" loading="lazy" decoding="async" src="img/v2-report.webp" alt="A jam report with a jam score of 85 percent and scores for playing on the beat, chord changes and staying in the scale" width="640" height="1310" style="position: relative; flex: 0 0 21%; width: 21%; min-width: 0; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))">
+<div class="jam-card" style="position: relative; z-index: 3; flex: 0 0 25%; min-width: 0; margin-left: -6%; transform: rotate(2.5deg); border-radius: 9% / 7.2%; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.45), -14px 22px 36px rgba(0, 0, 0, 0.6), 0 46px 80px rgba(0, 0, 0, 0.55), 0 0 90px rgba(253, 237, 212, 0.10)"><img loading="lazy" decoding="async" src="img/v2-report-card.webp" alt="A jam report with a jam score of 85 percent and scores for playing on the beat, chord changes and staying in the scale" width="640" height="805" style="display: block; width: 100%; height: auto"></div>
 <img class="jam-shot" loading="lazy" decoding="async" src="img/v2-progress.webp" alt="The Progress screen with jams played, minutes jamming, a score trend for each jam and a best score for each exercise" width="640" height="1310" style="position: relative; flex: 0 0 21%; width: 21%; min-width: 0; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5))">
 </div>
 </div>
@@ -191,7 +192,7 @@ header nav{font-size:15px !important;gap:4px 16px !important;flex-wrap:nowrap !i
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5C4B3A">Path 2 · late intermediate</span>
 <h3 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700">Color your solos</h3>
-<p style="margin: 6px 0 0; font-size: 17px; color: #3B2F24"><b>Before you start:</b> you know all five pentatonic positions, can mix major and minor, and can find chord tones.</p>
+<p style="margin: 6px 0 0; font-size: 17px; color: #3B2F24"><b>Before you start:</b> you know the major and minor of the five pentatonics and even the basic triads and arpeggio shapes.</p>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
 <li style="display: flex; gap: 14px"><b style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; font-size: 15px">1</b><span><b>Learn the major scale.</b> Add two notes to the major pentatonic and map the neck.</span></li>
